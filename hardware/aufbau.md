@@ -7,16 +7,19 @@ Strom vorerst über das Netzteil (5 V, mindestens 2,5 A). Der Akku (PiSugar 3 Ai
 
 ## Was du brauchst
 
-- Pi Zero 2 W mit Stiftleiste, **Netzteil 5,1 V / 2,5 A** (Micro-USB). Ein schwaches Handy-Ladegerät führt zu
-  Unterspannung und Aussetzern beim NFC-Leser.
+- Pi Zero 2 W **mit Stiftleiste**. Beim „Zero 2 W“ ohne „H“ die 40-polige Leiste erst einlöten (kurze Seite der Stifte
+  von oben durch die Platine, unten löten).
+- **Netzteil 5,1 V / 2,5 A** mit Micro-USB. Ein schwaches Handy-Ladegerät führt zu Unterspannung und Aussetzern beim NFC-Leser.
 - microSD-Karte (16–32 GB)
-- Dupont-Kabel, ggf. Steckbrett
+- Dupont-Kabel **Buchse–Buchse** (direkt von Stiftleiste zu Stiftleiste), ca. 20 Stück, gern in mehreren Farben
 - Für den LED-Ring: 330-Ω-Widerstand (Datenleitung), 470–1000 µF Elko (5 V/GND am Ring)
 - Lötkolben: Die Breakout-Boards haben meist lose Stiftleisten bzw. Lötpads
 
 ## Stiftleiste: wer wohin
 
-Draufsicht, Pin 1 ist das eckige Lötpad. Links stehen die ungeraden, rechts die geraden Pins.
+**Am Zero 2 W finden:** Pin 1 hat das eckige Lötpad und liegt an dem Ende der Leiste, das dem microSD-Schlitz am nächsten
+ist. Die geraden Pins (2, 4, 6 …) bilden die Reihe direkt am Platinenrand, die ungeraden (1, 3, 5 …) die innere Reihe.
+Im Plan unten ist der Pi so gedreht, dass der microSD-Schlitz oben liegt: links die innere Reihe, rechts die Randreihe.
 
 ```
 PN532 VCC ──────── 3,3 V  [ 1] [ 2] 5 V     ──── Verstärker VIN
@@ -42,6 +45,30 @@ Taster − (2. Bein) ─ GND  [39] [40] GPIO21  ──── Verstärker DIN
 ```
 
 Pins 3 und 5 (I2C) bleiben für den PiSugar frei.
+
+## Kabelliste zum Abhaken
+
+| # | Bauteil, Anschluss | an Pi-Pin | |
+|---|---|---|---|
+| 1 | Verstärker VIN | 2 (5 V) | |
+| 2 | Verstärker GND | 6 (GND) | |
+| 3 | Verstärker BCLK | 12 | |
+| 4 | Verstärker LRC | 35 | |
+| 5 | Verstärker DIN | 40 | |
+| 6 | Verstärker SD | 36 | Stummschaltung |
+| 7 | PN532 VCC | 1 (3,3 V) | **nicht** 5 V |
+| 8 | PN532 GND | 14 (GND) | |
+| 9 | PN532 TXD (Stift „SDA“) | 10 | über Kreuz |
+| 10 | PN532 RXD (Stift „SCL“) | 8 | über Kreuz |
+| 11 | LED-Ring 5V | 4 (5 V) | |
+| 12 | LED-Ring GND | 9 (GND) | |
+| 13 | LED-Ring DIN | 19 | über 330 Ω |
+| 14 | Taster Play | 29 + 30 (GND) | je ein Bein |
+| 15 | Taster Lauter | 31 + 34 (GND) | |
+| 16 | Taster Leiser | 33 + 39 (GND) | |
+
+Dazu ohne Pi: Lautsprecher an die Schraubklemme **+ / −** des Verstärkers, Elko an 5V/GND des Rings (langes Bein = +).
+Strom zuletzt: Netzteil an die Micro-USB-Buchse **„PWR IN“** (die äußere, an der Ecke), nicht an „USB“.
 
 ## Verdrahtung Schritt für Schritt
 

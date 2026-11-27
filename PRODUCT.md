@@ -54,8 +54,9 @@ nach Anleitung nach und richten die App selbst ein.
 - Funktionen: Player-Fernsteuerung, Sleep-Timer, Token anlernen/bearbeiten/löschen, Hörstand je Token,
   Einstellungen (Lautstärke, Verhalten beim Einstecken/Herausziehen, LEDs, Ruhemodus), eigene Dateien,
   Kindermodus mit Eltern-PIN (abschaltbar).
-- Aktueller Stand (2026-11-14): Am Pi (Testaufbau 3B+) laufen Spotify, eigene Dateien, NFC (über UART), Taster,
-  LED-Ring und Stummschaltung. Die WLAN-Einrichtung per Bluetooth ist gebaut, aber noch nicht am Zero 2 W getestet.
+- Aktueller Stand (2026-11-27): Auf dem Testaufbau (Pi 3B+) liefen Spotify, eigene Dateien, NFC (über UART), Taster,
+  LED-Ring und Stummschaltung. Jetzt Aufbau auf dem Zero 2 W (hardware/aufbau.md); die WLAN-Einrichtung per Bluetooth
+  wird dort zum ersten Mal getestet.
   Es fehlen noch: Akku-Anbindung, Gehäuse.
 - App: Expo-App in `testapp/`, als APK über EAS gebaut (native Module für NFC, Bluetooth, Dateiauswahl).
   Ohne Box: `python -m lauschbox --fake`. Gestaltung nach dem Skill `apple-design` (Federn, 1:1-Gesten, Material,
