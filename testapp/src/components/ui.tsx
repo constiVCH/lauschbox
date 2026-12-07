@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps, ReactNode } from 'react';
 import { StyleSheet, Switch, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 
-import { radius, space, type, useColors } from '@/theme';
+import { fontFor, radius, space, type, useColors } from '@/theme';
 
 import { Tap } from './Tap';
 
@@ -14,7 +14,9 @@ export function Txt({ variant = 'body', color = 'primary', style, ...rest }: Txt
   const c = useColors();
   const resolved =
     color === 'primary' ? c.text : color === 'secondary' ? c.textSecondary : color === 'tertiary' ? c.textTertiary : color === 'accent' ? c.accentText : color;
-  return <Text {...rest} style={[type[variant] as TextStyle, { color: resolved }, style]} />;
+  const weight = StyleSheet.flatten(style)?.fontWeight;
+  // Abweichende Stärke (z. B. fontWeight: '600'): passende Nunito-Datei statt künstlich fett gerechneter Schrift
+  return <Text {...rest} style={[type[variant] as TextStyle, { color: resolved }, style, weight != null && { fontFamily: fontFor(weight) }]} />;
 }
 
 /** Fläche für eine Gruppe zusammengehöriger Inhalte. Massiv, nicht durchscheinend: Inhalt soll ruhig lesbar sein. */

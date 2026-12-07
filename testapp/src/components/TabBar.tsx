@@ -3,7 +3,7 @@ import type { BottomTabBarProps } from 'expo-router/tabs';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius, space, useColors, useIsDark } from '@/theme';
+import { crayons, radius, space, useColors, useIsDark } from '@/theme';
 
 import { Tap } from './Tap';
 import { Txt, type IconName } from './ui';
@@ -14,6 +14,8 @@ export const tabIcons: Record<string, IconName> = {
   rules: 'shield-checkmark',
   settings: 'settings',
 };
+
+const tabColors: Record<string, string> = { index: crayons.coral, tokens: crayons.sky, rules: crayons.grass, settings: crayons.sun };
 
 /**
  * Tab-Leiste oben unter der Statusleiste: Am unteren Rand liegen auf Android die (ausgeblendeten)
@@ -28,13 +30,14 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTab
     const { options } = descriptors[route.key];
     const label = typeof options.title === 'string' ? options.title : route.name;
     const focused = state.index === index;
+    const tint = tabColors[route.name] ?? c.accent;
     const color = focused ? c.onAccent : c.textSecondary;
     return (
       <Tap
         key={route.key}
         haptic="selection"
         scaleTo={0.9}
-        style={[styles.item, focused && { backgroundColor: c.accent, flex: 1.3 }]}
+        style={[styles.item, focused && { backgroundColor: tint, flex: 1.3 }]}
         accessibilityRole="tab"
         accessibilityState={{ selected: focused }}
         accessibilityLabel={label}
@@ -43,7 +46,7 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTab
           if (!focused && !event.defaultPrevented) navigateToTab(route.key);
         }}
       >
-        <Ionicons name={tabIcons[route.name] ?? 'ellipse'} size={23} color={color} />
+        <Ionicons name={tabIcons[route.name] ?? 'ellipse'} size={23} color={focused ? c.onAccent : tint} />
         <Txt variant="caption" color={color} maxFontSizeMultiplier={1.3} numberOfLines={1} style={[{ letterSpacing: 0 }, focused && { fontWeight: '700' }]}>
           {label}
         </Txt>

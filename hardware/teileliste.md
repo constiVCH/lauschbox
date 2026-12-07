@@ -31,7 +31,7 @@
 | WS2812 Data | 10 (SPI0 MOSI) | 19 | Per SPI angesteuert, weil GPIO18 (PWM) schon durch I2S belegt ist |
 | Taster Play/Pause | 5 | 29 | Gegen GND, interner Pull-up |
 | Taster Lauter | 6 | 31 | |
-| Taster Leiser | 13 | 33 | |
+| Taster Leiser | 26 | 37 | 2. Bein an GND Pin 25 |
 | 5 V / GND | – | 2,4 / 6,9,… | LEDs + Verstärker an 5 V |
 
 PN532: DIP-Schalter **beide OFF** (UART, beim PN532 „HSU“). Am 4-poligen Anschluss heißen die Stifte meist SDA/TXD und SCL/RXD.

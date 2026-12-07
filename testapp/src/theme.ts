@@ -1,9 +1,9 @@
 import { useColorScheme, type TextStyle } from 'react-native';
 
 /**
- * Farben der Lauschbox: Tannengrün wie ein Kinderzimmer am Abend, Sonnengelb für alles, was man antippt.
- * Die Kiste selbst bleibt koralle wie im Logo (brand/logo.svg). Dunkel ist der Normalfall (abends am Kinderbett);
- * hell ist warmes Papier statt Reinweiß. Gelb trägt dunkle Schrift (onAccent), nie weiße.
+ * Farben der Lauschbox: Tannengrün wie ein Kinderzimmer am Abend, hell ein klarer Himmel. Sonnengelb für alles,
+ * was man antippt, dazu Buntstift-Farben (crayons) für die Tabs. Die Kiste bleibt koralle wie im Logo (brand/logo.svg).
+ * Gelb und die Buntstifte tragen dunkle Schrift (onAccent), nie weiße.
  */
 const dark = {
   bg: '#14221D',
@@ -31,31 +31,34 @@ const dark = {
 };
 
 const light: typeof dark = {
-  bg: '#F7F2E7',
+  bg: '#EAF4FB',
   surface: '#FFFFFF',
   surfaceRaised: '#FFFFFF',
-  fill: 'rgba(20,34,29,0.06)',
-  fillStrong: 'rgba(20,34,29,0.11)',
-  text: '#14221D',
-  textSecondary: 'rgba(20,34,29,0.68)',
-  textTertiary: 'rgba(20,34,29,0.44)',
+  fill: 'rgba(24,42,56,0.06)',
+  fillStrong: 'rgba(24,42,56,0.11)',
+  text: '#182A38',
+  textSecondary: 'rgba(24,42,56,0.68)',
+  textTertiary: 'rgba(24,42,56,0.44)',
   accent: '#FFC53D',
   accentText: '#8A5B00',
-  onAccent: '#14221D',
+  onAccent: '#182A38',
   boxBody: '#E8663D',
   boxShade: '#B04224',
-  boxWell: '#14221D',
+  boxWell: '#182A38',
   glow: '#FFC53D',
   success: '#1E8E57',
   warning: '#C46A0A',
   danger: '#D33C2E',
   learn: '#2F74E0',
-  material: 'rgba(247,242,231,0.82)',
-  materialSolid: '#EFE8D8',
-  scrim: 'rgba(20,34,29,0.35)',
+  material: 'rgba(234,244,251,0.82)',
+  materialSolid: '#DCEBF5',
+  scrim: 'rgba(24,42,56,0.35)',
 };
 
 export type Colors = typeof dark;
+
+/** Buntstift-Farben: je Tab eine, kräftig genug für dunkle Schrift darauf. */
+export const crayons = { coral: '#FF7A59', sky: '#3DA5FF', grass: '#3CC47C', sun: '#FFC531' } as const;
 
 export function useColors(): Colors {
   return useColorScheme() === 'light' ? light : dark;
@@ -66,20 +69,34 @@ export function useIsDark(): boolean {
 }
 
 /**
- * Schriftskala auf der Systemschrift. Tracking hängt von der Größe ab:
- * große Titel enger, kleine Schrift leicht weiter. Zeilenhöhe wird mit wachsender Größe relativ enger.
+ * Schrift: Nunito, rund und freundlich, aber ruhig genug für Einstellungen. Jede Stärke ist eine eigene Datei
+ * (Android wählt sonst keine Stärke); Txt setzt bei abweichendem fontWeight die passende Familie (fontFor).
  */
+export const fonts = {
+  '400': 'Nunito_400Regular',
+  '500': 'Nunito_500Medium',
+  '600': 'Nunito_600SemiBold',
+  '700': 'Nunito_700Bold',
+  '800': 'Nunito_800ExtraBold',
+} as const;
+
+export function fontFor(weight: TextStyle['fontWeight']): string {
+  const w = weight === 'bold' ? '700' : weight === 'normal' || weight == null ? '400' : String(weight);
+  return fonts[w as keyof typeof fonts] ?? (Number(w) > 700 ? fonts['800'] : fonts['400']);
+}
+
+/** Schriftskala. Große Titel etwas enger, kleine Schrift leicht weiter. */
 export const type = {
-  largeTitle: { fontSize: 34, lineHeight: 40, fontWeight: '700', letterSpacing: -0.7 },
-  title: { fontSize: 26, lineHeight: 31, fontWeight: '700', letterSpacing: -0.5 },
-  title2: { fontSize: 21, lineHeight: 26, fontWeight: '600', letterSpacing: -0.3 },
-  headline: { fontSize: 17, lineHeight: 22, fontWeight: '600', letterSpacing: -0.2 },
-  body: { fontSize: 17, lineHeight: 24, fontWeight: '400', letterSpacing: 0 },
-  callout: { fontSize: 16, lineHeight: 22, fontWeight: '400', letterSpacing: 0 },
-  subhead: { fontSize: 15, lineHeight: 20, fontWeight: '400', letterSpacing: 0 },
-  footnote: { fontSize: 13, lineHeight: 18, fontWeight: '400', letterSpacing: 0.1 },
-  caption: { fontSize: 12, lineHeight: 16, fontWeight: '500', letterSpacing: 0.3 },
-  mono: { fontSize: 15, lineHeight: 20, fontWeight: '500', letterSpacing: 0.5, fontVariant: ['tabular-nums'] },
+  largeTitle: { fontFamily: fonts['800'], fontSize: 34, lineHeight: 41, fontWeight: '800', letterSpacing: -0.4 },
+  title: { fontFamily: fonts['800'], fontSize: 26, lineHeight: 32, fontWeight: '800', letterSpacing: -0.3 },
+  title2: { fontFamily: fonts['700'], fontSize: 21, lineHeight: 27, fontWeight: '700', letterSpacing: -0.2 },
+  headline: { fontFamily: fonts['700'], fontSize: 17, lineHeight: 23, fontWeight: '700', letterSpacing: 0 },
+  body: { fontFamily: fonts['500'], fontSize: 17, lineHeight: 24, fontWeight: '500', letterSpacing: 0 },
+  callout: { fontFamily: fonts['500'], fontSize: 16, lineHeight: 22, fontWeight: '500', letterSpacing: 0 },
+  subhead: { fontFamily: fonts['500'], fontSize: 15, lineHeight: 20, fontWeight: '500', letterSpacing: 0 },
+  footnote: { fontFamily: fonts['500'], fontSize: 13, lineHeight: 18, fontWeight: '500', letterSpacing: 0.1 },
+  caption: { fontFamily: fonts['600'], fontSize: 12, lineHeight: 16, fontWeight: '600', letterSpacing: 0.2 },
+  mono: { fontFamily: fonts['600'], fontSize: 15, lineHeight: 20, fontWeight: '600', letterSpacing: 0.5, fontVariant: ['tabular-nums'] },
 } satisfies Record<string, TextStyle>;
 
 /** Abstände im 4er-Raster. */

@@ -24,7 +24,7 @@ ALL_BUTTONS = {"play_pause", "lauter", "leiser"}
 
 
 UART_PORT = "/dev/serial0"  # Pins 8/10
-BUTTON_PINS = {"play_pause": 5, "lauter": 6, "leiser": 13}  # BCM-Nummern, Pins 29/31/33
+BUTTON_PINS = {"play_pause": 5, "lauter": 6, "leiser": 26}  # BCM-Nummern, Pins 29/31/37 (Leiser vorher GPIO13/Pin 33: Wackelkontakt)
 AMP_PIN = 16  # Pin 36
 GPIO_CHIP = "pinctrl-"  # Label des GPIO-Chips der Stiftleiste (Zero 2 W: pinctrl-bcm2835, Pi 5: pinctrl-rp1)
 
@@ -389,6 +389,9 @@ def _mode_frame(led: dict, t: float) -> list[tuple[int, int, int]]:
         return [dim(color, 1 if i < lit else 0) for i in range(NUM_LEDS)]
     if mode == "paused":
         return [dim(color, pulse if i < lit else 0) for i in range(NUM_LEDS)]
+    if mode == "charging":
+        # Geladener Teil steht, die nächste LED pulsiert: „lädt gerade“
+        return [dim(color, 1 if i < lit else pulse if i == lit else 0) for i in range(NUM_LEDS)]
     if mode == "volume":
         return [dim((255, 255, 255), 1 if i < lit else 0) for i in range(NUM_LEDS)]
     if mode in ("learn", "denied"):

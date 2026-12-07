@@ -3,7 +3,7 @@
  * Die Bildschirme kennen nur BoxView und BoxApi.
  */
 
-export type LedMode = 'off' | 'idle' | 'playing' | 'paused' | 'volume' | 'learn' | 'unknown' | 'denied' | 'locked' | 'unlocked' | 'error';
+export type LedMode = 'off' | 'idle' | 'playing' | 'paused' | 'volume' | 'learn' | 'unknown' | 'denied' | 'locked' | 'unlocked' | 'error' | 'charging';
 
 export type Medium = {
   uri: string;

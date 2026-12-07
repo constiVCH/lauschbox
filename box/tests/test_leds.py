@@ -174,3 +174,11 @@ def test_pisugar_antwort():
     from lauschbox.battery import parse
 
     assert parse("battery: 87.53") == "87.53" and parse("battery_charging: true") == "true"
+
+
+def test_laden_fuellt_bis_zum_ladestand_naechste_led_pulsiert():
+    led = {"mode": "charging", "color": "#5BCB6E", "fill": 0.5, "brightness": 1}
+    half = NUM_LEDS // 2
+    a, b = led_frame(led, t=0.5), led_frame(led, t=1.5)  # Puls hell / dunkel
+    assert a[:half] == b[:half] and OFF not in a[:half]
+    assert a[half] != b[half] and a[half + 1 :] == [OFF] * (NUM_LEDS - half - 1)

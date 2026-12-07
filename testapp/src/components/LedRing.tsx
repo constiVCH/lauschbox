@@ -18,7 +18,7 @@ type Props = {
   brightness?: number;
 };
 
-const ANIMATED: LedMode[] = ['idle', 'paused', 'learn', 'unknown', 'denied', 'locked', 'unlocked', 'error'];
+const ANIMATED: LedMode[] = ['idle', 'paused', 'learn', 'unknown', 'denied', 'locked', 'unlocked', 'error', 'charging'];
 
 /** Zeichnet den WS2812-Ring (24 LEDs) so, wie ihn die Box ansteuert. */
 export function LedRing({ mode, color, fill, size, well, brightness = 1 }: Props) {
@@ -90,6 +90,9 @@ function ledColors(mode: LedMode, color: string, fill: number, t: number): Led[]
       return filled(color, 0);
     case 'paused':
       return filled(color, 0, pulse);
+    case 'charging':
+      // Wie die Box: geladener Teil steht, die nächste LED pulsiert
+      return Array.from({ length: N }, (_, i) => (i < lit ? { color, alpha: 1 } : i === lit ? { color, alpha: pulse } : null));
     case 'volume':
       return filled('#FFFFFF', 0);
     case 'learn':

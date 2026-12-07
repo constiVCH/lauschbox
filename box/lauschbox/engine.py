@@ -25,6 +25,7 @@ LED_COLORS = {
     "unlocked": "#5BCB6E",
     "volume": "#FFFFFF",
     "error": "#FF5A4E",
+    "charging": "#5BCB6E",
 }
 
 NOTICE_SECONDS = 6
@@ -743,6 +744,9 @@ class Engine:
                 else:
                     fill = self.player.position() / s.duration_ms if s.duration_ms else 0.0
                 led = {"mode": "playing" if s.playing else "paused", "color": token.color, "fill": round(fill, 3)}
+            elif self.battery and self.battery.charging and self.battery.level is not None:
+                # Lädt und nichts spielt: grüner Ring bis zum Ladestand, die nächste LED pulsiert. Im Ruhemodus dunkel.
+                led = {"mode": "charging", "color": LED_COLORS["charging"], "fill": round(self.battery.level / 100, 3)}
             else:
                 led = {"mode": "idle", "color": "#FFFFFF", "fill": 0.0}
         led["brightness"] = self.settings.night_brightness if self.bedtime_active() else self.settings.led_brightness

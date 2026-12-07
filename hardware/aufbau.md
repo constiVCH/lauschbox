@@ -45,14 +45,14 @@ LED-Ring GND ───── GND    [ 9] [10] GPIO15  ──── PN532 TXD (SD
 LED-Ring DIN ───── GPIO10 [19] [20] GND
                    GPIO9  [21] [22] GPIO25
                    GPIO11 [23] [24] GPIO8
-                   GND    [25] [26] GPIO7
+Taster − (2. Bein) ─ GND  [25] [26] GPIO7
                    GPIO0  [27] [28] GPIO1
 Taster Play ────── GPIO5  [29] [30] GND     ──── Taster Play (2. Bein)
 Taster + ───────── GPIO6  [31] [32] GPIO12
-Taster − ───────── GPIO13 [33] [34] GND     ──── Taster + (2. Bein)
+                   GPIO13 [33] [34] GND     ──── Taster + (2. Bein)
 Verstärker LRC ─── GPIO19 [35] [36] GPIO16  ──── Verstärker SD (stumm schalten)
-                   GPIO26 [37] [38] GPIO20
-Taster − (2. Bein) ─ GND  [39] [40] GPIO21  ──── Verstärker DIN
+Taster − ───────── GPIO26 [37] [38] GPIO20
+                   GND    [39] [40] GPIO21  ──── Verstärker DIN
 ```
 
 Pins 3 und 5 (I2C) bleiben für den PiSugar frei.
@@ -76,7 +76,7 @@ Pins 3 und 5 (I2C) bleiben für den PiSugar frei.
 | 13 | LED-Ring DIN | 19 | über 330 Ω |
 | 14 | Taster Play | 29 + 30 (GND) | je ein Bein |
 | 15 | Taster Lauter | 31 + 34 (GND) | |
-| 16 | Taster Leiser | 33 + 39 (GND) | |
+| 16 | Taster Leiser | 37 + 25 (GND) | |
 
 Dazu ohne Pi: Lautsprecher an die Schraubklemme **+ / −** des Verstärkers, Elko an 5V/GND des Rings (langes Bein = +).
 Strom zuletzt: Netzteil an die Micro-USB-Buchse **„PWR IN“** (die äußere, an der Ecke), nicht an „USB“.
@@ -140,7 +140,7 @@ Die Antenne liegt später direkt unter der Stelle, an der der Token eingesteckt 
 |---|---|---|
 | Play/Pause | 29 (GPIO5) | 30 (GND) |
 | Lauter | 31 (GPIO6) | 34 (GND) |
-| Leiser | 33 (GPIO13) | 39 (GND) |
+| Leiser | 37 (GPIO26) | 25 (GND) |
 
 Kein Widerstand nötig, die Software schaltet den internen Pull-up ein. Bei 4-beinigen Tastern **zwei diagonal
 gegenüberliegende Beine** nehmen.

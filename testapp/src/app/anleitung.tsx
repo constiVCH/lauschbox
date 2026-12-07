@@ -61,6 +61,8 @@ export default function Anleitung() {
           <Row title="Lila pulsiert" subtitle="Schlafenszeit: startet erst morgen" icon="ellipse" iconColor="#B07CFF" />
           <Row title="Rot blinkt" subtitle="Tasten gesperrt oder Fehler" icon="ellipse" iconColor="#FF5A4E" />
           <Row title="Grün blinkt" subtitle="Tasten wieder frei" icon="ellipse" iconColor="#5BCB6E" />
+          <Row title="Grün bis zum Ladestand, eine LED pulsiert" subtitle="Akku lädt (nur, wenn nichts spielt)" icon="battery-charging" iconColor="#5BCB6E" />
+          <Row title="Eine LED blinkt rot" subtitle="Akku fast leer: Ladekabel anstecken" icon="battery-dead" iconColor="#FF5A4E" />
         </Card>
       </Section>
 
