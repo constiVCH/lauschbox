@@ -14,7 +14,7 @@ from .hardware import Part
 log = logging.getLogger(__name__)
 
 HOST, PORT = "127.0.0.1", 8423
-POLL_S = 30
+POLL_S = 2  # Ladekabel soll sofort sichtbar sein; drei Anfragen an einen lokalen Dienst kosten fast nichts
 LOW = 15  # Prozent: eine LED blinkt rot (docs/konzept.md)
 SHUTDOWN_LEVEL = 5  # Prozent: pisugar-server fährt den Pi sauber herunter, falls noch nichts eingestellt ist
 

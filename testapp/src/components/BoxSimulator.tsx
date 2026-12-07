@@ -23,8 +23,9 @@ import { LedRing } from './LedRing';
 import { Tap } from './Tap';
 import { Txt } from './ui';
 
-const RING = 176;
+const RING = 124; // kleiner als früher: Ring links neben den Tasten statt darüber (muss nicht der echten Box entsprechen)
 const CHIP = 56;
+const PLACED = 56; // Token in der Mulde, passt innerhalb der LEDs
 
 /** Wohin eine Geste mit dieser Geschwindigkeit ausrollen würde (wie Scroll-Abbremsung). */
 function project(velocity: number, decelerationRate = 0.99) {
@@ -68,13 +69,13 @@ export function BoxSimulator({ onDragChange }: { onDragChange?: (dragging: boole
             />
           )}
         </Animated.View>
-        <View style={styles.front}>
-          <Grille />
+        <View style={[styles.front, { backgroundColor: c.boxShade }]}>
           <View style={styles.keys}>
             <BoxKey icon="remove" label="Leiser" onPress={() => api.boxButton('minus')} />
             <BoxKey icon={playing ? 'pause' : 'play'} label={playing ? 'Pause' : 'Abspielen'} onPress={() => api.boxButton('play')} big />
             <BoxKey icon="add" label="Lauter" onPress={() => api.boxButton('plus')} />
           </View>
+          <Grille />
         </View>
       </View>
 
@@ -297,7 +298,7 @@ function PlacedToken({
         accessibilityHint={movable ? 'Nimmt den Token ab' : undefined}
         onAccessibilityTap={movable ? remove : undefined}
       >
-        <TokenDisc size={CHIP + 8} color={blank ? c.textTertiary : color} coverUrl={coverUrl} blank={blank} />
+        <TokenDisc size={PLACED} color={blank ? c.textTertiary : color} coverUrl={coverUrl} blank={blank} />
       </Animated.View>
     </GestureDetector>
   );
@@ -338,8 +339,10 @@ const styles = StyleSheet.create({
   box: {
     borderRadius: radius.lg + 6,
     borderCurve: 'continuous',
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: space.xl,
+    gap: space.md,
+    padding: space.md,
     overflow: 'visible',
     shadowColor: '#000',
     shadowOpacity: 0.3,
@@ -350,19 +353,17 @@ const styles = StyleSheet.create({
   wellWrap: { width: RING, height: RING, alignItems: 'center', justifyContent: 'center' },
   placed: { position: 'absolute' },
   front: {
+    flex: 1,
     alignSelf: 'stretch',
-    marginTop: space.xl,
-    paddingVertical: space.lg,
-    paddingHorizontal: space.xl,
-    backgroundColor: '#B04224',
-    borderBottomLeftRadius: radius.lg + 6,
-    borderBottomRightRadius: radius.lg + 6,
-    flexDirection: 'row',
+    paddingVertical: space.md,
+    paddingHorizontal: space.sm,
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.lg,
+    justifyContent: 'center',
+    gap: space.md,
   },
-  keys: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  keys: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   key: { backgroundColor: 'rgba(0,0,0,0.22)', alignItems: 'center', justifyContent: 'center' },
   grille: { gap: 6 },
   grilleRow: { flexDirection: 'row', gap: 6 },
