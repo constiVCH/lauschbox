@@ -3,7 +3,18 @@
 Für den **Raspberry Pi Zero 2 W**. Andere Pis mit 40-poliger Stiftleiste (3B+, 4) sind gleich belegt; mit ihnen lässt sich
 alles genauso aufbauen und testen. Teile und Pin-Tabelle: [teileliste.md](teileliste.md).
 
-Strom vorerst über das Netzteil (5 V, mindestens 2,5 A). Der Akku (PiSugar 3 Air) kommt später dazu.
+Strom über das Netzteil (5 V, mindestens 2,5 A) oder den Akku (PiSugar 3 Air, siehe unten).
+
+## Akku: PiSugar 3 Air
+
+1. Alles stromlos. PiSugar mit der Bauteilseite zum Pi unter den Pi schrauben. Seine Federkontakte drücken von unten auf
+   die Lötpunkte von Pin 2/4 (5 V), 6 (GND), 3/5 (I2C); die Kabel oben auf der Leiste bleiben, wie sie sind.
+2. Vor dem ersten Einschalten prüfen, dass die Federn genau auf den Lötpunkten sitzen (Multimeter: 5 V gegen GND).
+3. Akku (PH2.0) einstecken, **Polung vorher prüfen**. Strom nur noch über USB-C am PiSugar, nicht mehr am Pi.
+4. `i2cdetect -y 1` zeigt 0x57 (Akku) und 0x68 (Uhr). `box/install.sh` installiert dann `pisugar-server`
+   (Modell „PiSugar 3“ wählen); die Weboberfläche liegt auf Port 8421.
+5. Die Box zeigt den Ladestand in der App, blinkt unter 15 % mit einer roten LED, stellt die Uhrzeit beim Booten aus der
+   RTC und lässt `pisugar-server` bei 5 % sauber herunterfahren (falls dort noch keine Schwelle eingestellt ist).
 
 ## Was du brauchst
 

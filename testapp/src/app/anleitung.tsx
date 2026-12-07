@@ -6,7 +6,7 @@ import { space } from '@/theme';
 /** Kurze Anleitung: Einrichten, Token, Taster, LED-Ring, Kindermodus, Hilfe bei Problemen. */
 export default function Anleitung() {
   return (
-    <Screen title="Anleitung" subtitle="So funktioniert die Lauschbox" leading={<BackToStart />} bottomSpace={space.xl}>
+    <Screen title="Anleitung" subtitle="So funktioniert die Lauschbox" leading={<BackToStart />} topSpace={0}>
       <Section title="1. Einrichten">
         <Card style={{ gap: space.sm }}>
           <Txt variant="body">Box und Handy müssen im selben WLAN sein.</Txt>

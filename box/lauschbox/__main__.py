@@ -83,6 +83,9 @@ async def run(args, data_dir: Path) -> web.Application:
             log.info("%-8s %s  %s", part.name, "OK    " if part.ok else "FEHLER", part.detail)
         hardware = {"nfc": nfc, "buttons": buttons, "leds": ring, "amp": amp}
         engine.amp = amp
+        from .battery import Battery
+
+        hardware["battery"] = engine.battery = Battery(engine._changed)
 
     app = build_app(engine, simulate=args.fake, hardware=hardware, memory_log=args.memory_log, media_dir=media_dir)
     extras: dict = {}
@@ -93,7 +96,9 @@ async def run(args, data_dir: Path) -> web.Application:
             from .hardware import run_leds
 
             extras["led_task"] = asyncio.create_task(run_leds(hardware["leds"], engine.led_state))
-        if any(not part.ok for part in hardware.values()):
+        if "battery" in hardware:
+            extras["battery_task"] = asyncio.create_task(hardware["battery"].run())
+        if any(not part.ok for name, part in hardware.items() if name != "battery"):
             extras["retry_task"] = asyncio.create_task(retry_hardware())
         if not args.fake:
             extras["wifi_task"] = asyncio.create_task(run_wifi_setup(wifi))
@@ -109,10 +114,10 @@ async def run(args, data_dir: Path) -> web.Application:
                 extras["led_task"] = asyncio.create_task(run_leds(part, engine.led_state))
 
         # engine._changed schickt den neuen Hardware-Zustand an die App
-        await retry_parts(hardware, on_ok, engine._changed)
+        await retry_parts({k: v for k, v in hardware.items() if k != "battery"}, on_ok, engine._changed)
 
     async def cleanup(app: web.Application) -> None:
-        for name in ("retry_task", "wifi_task"):
+        for name in ("retry_task", "wifi_task", "battery_task"):
             if name in extras:
                 extras[name].cancel()
         if "led_task" in extras:

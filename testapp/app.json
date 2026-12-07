@@ -52,7 +52,7 @@
       ]
     ],
     "scheme": "lauschbox",
-    "backgroundColor": "#1B2333",
+    "backgroundColor": "#14221D",
     "experiments": {
       "typedRoutes": true
     },

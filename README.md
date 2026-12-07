@@ -18,14 +18,14 @@ Eingerichtet wird sie mit einer eigenen App (Android, Expo). Die Box spielt komp
 ## Stand
 
 - **Hardware:** Raspberry Pi Zero 2 W, Verstärker MAX98357A, NFC-Leser PN532 (UART), LED-Ring WS2812 (24 LEDs), 3 Taster.
-  Strom vorerst per Netzteil; Akku (PiSugar 3 Air + 5000 mAh) folgt.
+  Akku: PiSugar 3 Air + 5000 mAh (Ladestand in der App, rote LED unter 15 %, Uhrzeit ohne Netz aus der RTC).
 - **Box-Software:** Token → Wiedergabe mit Hörstand, Taster, LED-Ring (Fortschritt, Lautstärke, Ruhemodus), Kindermodus
   (Maximallautstärke, Schlafenszeit, kein Autoplay, Tastensperre), Sleep-Timer, eigene Audiodateien (mpv), WLAN-Einrichtung
   per Bluetooth, Verwaltung ohne Terminal (Update, Neustart, Log).
 - **Quellen:** Spotify (go-librespot, Suche über die Spotify Web API) und eigene Audiodateien auf der SD-Karte, die offline spielen.
 - **App:** Token am Handy oder an der Box anlernen, Inhalte suchen oder hochladen, Wiedergabe, Kindermodus, Einstellungen.
   Eltern-PIN, auf Wunsch abschaltbar.
-- **Offen:** Akku (Ladestand, sauberes Ausschalten per Taster, Uhrzeit ohne Netz über die RTC), Gehäuse.
+- **Offen:** Gehäuse; Akku: Lade-Animation am Ring, Restlaufzeit in der App.
 
 ## Schnellstart
 

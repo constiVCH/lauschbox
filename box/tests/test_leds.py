@@ -162,3 +162,15 @@ def test_alle_drei_taster_starten_wlan_einrichtung(monkeypatch):
 
     # Keine Tastensperre, kein Titelsprung, kein „kurz“ beim Loslassen, nur die WLAN-Einrichtung
     assert asyncio.run(go()) == [("wifi", "lang")]
+
+
+def test_akku_fast_leer_erste_led_blinkt_rot():
+    led = {"mode": "off", "color": "#000000", "fill": 0, "brightness": 0.25, "low_battery": True}
+    assert led_frame(led, t=0)[0] == (40, 0, 0) and led_frame(led, t=1)[0] == OFF
+    assert led_frame(led, t=0)[1:] == [OFF] * (NUM_LEDS - 1)
+
+
+def test_pisugar_antwort():
+    from lauschbox.battery import parse
+
+    assert parse("battery: 87.53") == "87.53" and parse("battery_charging: true") == "true"

@@ -47,7 +47,7 @@ export default function Start() {
         <Card style={{ gap: space.md }}>
           <View style={styles.choiceHead}>
             <View style={[styles.choiceIcon, { backgroundColor: c.accent }]}>
-              <Ionicons name="radio-button-on" size={24} color="#fff" />
+              <Ionicons name="radio-button-on" size={24} color={c.onAccent} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Txt variant="headline">Meine Box</Txt>

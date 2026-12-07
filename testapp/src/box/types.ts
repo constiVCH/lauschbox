@@ -118,7 +118,11 @@ export type BoxView = {
   removalPending: boolean;
   /** Zustand der Bauteile (nur echte Box): nfc, buttons, leds */
   hardware: Record<string, { ok: boolean; detail: string }>;
+  /** Akku (PiSugar), null ohne Akku oder solange pisugar-server nicht antwortet */
+  battery: Battery | null;
 };
+
+export type Battery = { level: number; charging: boolean; plugged: boolean; low: boolean };
 
 export type BoxButton = 'minus' | 'play' | 'plus';
 

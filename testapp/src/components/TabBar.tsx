@@ -1,7 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { BottomTabBarProps } from 'expo-router/tabs';
-import { BlurView } from 'expo-blur';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { radius, space, useColors, useIsDark } from '@/theme';
@@ -17,8 +16,8 @@ export const tabIcons: Record<string, IconName> = {
 };
 
 /**
- * Schwebende Tab-Leiste aus Material: Inhalt scrollt sichtbar darunter durch.
- * Ein heller Rand oben wirkt wie Licht auf der Kante.
+ * Tab-Leiste oben unter der Statusleiste: Am unteren Rand liegen auf Android die (ausgeblendeten)
+ * Navigationstasten beim Wischen darüber. Der aktive Tab ist eine gelbe Pille.
  */
 export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProps) {
   const c = useColors();
@@ -29,13 +28,13 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTab
     const { options } = descriptors[route.key];
     const label = typeof options.title === 'string' ? options.title : route.name;
     const focused = state.index === index;
-    const color = focused ? c.accentText : c.textSecondary;
+    const color = focused ? c.onAccent : c.textSecondary;
     return (
       <Tap
         key={route.key}
         haptic="selection"
         scaleTo={0.9}
-        style={styles.item}
+        style={[styles.item, focused && { backgroundColor: c.accent, flex: 1.3 }]}
         accessibilityRole="tab"
         accessibilityState={{ selected: focused }}
         accessibilityLabel={label}
@@ -45,46 +44,33 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTab
         }}
       >
         <Ionicons name={tabIcons[route.name] ?? 'ellipse'} size={23} color={color} />
-        <Txt variant="caption" color={color} maxFontSizeMultiplier={1.3} numberOfLines={1}>
+        <Txt variant="caption" color={color} maxFontSizeMultiplier={1.3} numberOfLines={1} style={[{ letterSpacing: 0 }, focused && { fontWeight: '700' }]}>
           {label}
         </Txt>
       </Tap>
     );
   });
 
-  const bottom = Math.max(insets.bottom, space.md);
-  const shell = [styles.bar, { bottom, borderColor: dark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.7)' }];
-
-  return Platform.OS === 'android' ? (
-    <View style={[shell, { backgroundColor: c.materialSolid }]}>{items}</View>
-  ) : (
-    <View style={shell}>
-      <BlurView intensity={70} tint={dark ? 'systemChromeMaterialDark' : 'systemChromeMaterialLight'} style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: c.material, opacity: 0.4 }]} />
-      {items}
+  // Deckende Fläche von der Statusleiste bis unter die Leiste: Inhalt scrollt darunter weg statt daneben durch
+  return (
+    <View style={[styles.backdrop, { paddingTop: insets.top + space.sm, backgroundColor: c.bg }]}>
+      <View style={[styles.bar, { backgroundColor: c.surface, borderColor: dark ? 'rgba(255,255,255,0.08)' : c.fillStrong }]}>{items}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  backdrop: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: space.lg, paddingBottom: space.sm },
   bar: {
-    position: 'absolute',
-    left: space.xl,
-    right: space.xl,
+    width: '100%',
+    maxWidth: 640,
     alignSelf: 'center',
-    maxWidth: 420,
     flexDirection: 'row',
-    borderRadius: radius.lg + 6,
+    gap: 2,
+    borderRadius: radius.pill,
     borderCurve: 'continuous',
     borderWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-    paddingVertical: 7,
-    paddingHorizontal: space.sm,
-    shadowColor: '#000',
-    shadowOpacity: 0.22,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 10,
+    padding: 5,
   },
-  item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, minHeight: 50 },
+  item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 1, minHeight: 50, borderRadius: radius.pill, borderCurve: 'continuous' },
 });

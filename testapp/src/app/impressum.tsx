@@ -9,7 +9,7 @@ const MAIL = 'lauschbox@c-herzog.de';
 
 export default function Impressum() {
   return (
-    <Screen title="Impressum" leading={<BackToStart />} bottomSpace={space.xl}>
+    <Screen title="Impressum" leading={<BackToStart />} topSpace={0}>
       <Section title="Kontakt">
         <Card padded={false} style={{ paddingHorizontal: space.lg }}>
           <Row first title={MAIL} subtitle="E-Mail schreiben" icon="mail" onPress={() => Linking.openURL(`mailto:${MAIL}`)} />

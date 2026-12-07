@@ -131,7 +131,7 @@ verstößt gegen die Nutzungsbedingungen. Wer unterwegs hören will, lädt dafü
 - Der Verstärker (`plughw`) verträgt nur ein Programm gleichzeitig. Deshalb pausiert die Box vor dem Wechsel den anderen
   Player: go-librespot gibt das Gerät beim Pausieren frei, mpv wird bei Pause ganz gestoppt (die Stelle merkt sich die Box).
 
-**Uhrzeit ohne Internet (mit dem Akku, noch nicht gebaut)**
+**Uhrzeit ohne Internet (mit dem Akku, `battery.py`)**
 Der Pi hat keine eigene Uhr. Ohne NTP wüsste die Box nach dem Booten nicht, wie spät es ist, und
 die Schlafenszeit wäre falsch. Lösung: die **RTC des PiSugar 3 Air**.
 - Beim Booten: Systemzeit aus der RTC setzen (`pisugar-server`: `rtc_rtc2pi`).
@@ -189,13 +189,13 @@ Der Zero 2 W hat vier Kerne (ARMv8, 1 GHz) und 512 MB RAM. Daraus folgt:
 - box-daemon schlank halten: asyncio, keine schweren Abhängigkeiten (kein pandas o. Ä.), NFC-Polling ca. 4–5×/s.
 - Bootzeit von 30–40 s einplanen.
 
-## Akku & Laden (später)
+## Akku & Laden (`battery.py`)
 
-- PiSugar 3 Air mit 5000-mAh-LiPo: USB-C-Laden, die Box läuft also auch am Netz. Vorerst nur Netzteil.
+- PiSugar 3 Air mit 5000-mAh-LiPo: USB-C-Laden, die Box läuft also auch am Netz.
 - Der Ladestand wird über `pisugar-server` (TCP 8423) gelesen.
-- **Gerät:** Ladezustand als LED-Animation (grün füllender Ring, solange geladen wird); unter 15 % blinkt eine LED rot.
-- **App:** Prozentanzeige, „lädt“/„Netz“, geschätzte Restlaufzeit.
-- Unter 5 %: Stand speichern, Ansage/LED-Signal, sauber herunterfahren.
+- **Gerät:** unter 15 % blinkt eine LED rot. Noch nicht gebaut: Lade-Animation (grün füllender Ring).
+- **App:** Prozentanzeige und „lädt“ auf dem Box-Tab. Noch nicht gebaut: geschätzte Restlaufzeit.
+- Unter 5 %: `pisugar-server` fährt sauber herunter (`safe_shutdown_level`); die Box speichert den Hörstand beim Beenden.
 
 ## API (v1)
 

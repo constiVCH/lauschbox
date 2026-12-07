@@ -87,6 +87,19 @@ elif ! grep -q '^metadata:' "$CONF"; then
   echo "metadata.enabled ergänzt (Titellisten für den Gesamtfortschritt)"
 fi
 
+step "Akku (PiSugar 3 Air): pisugar-server für Ladestand und Uhrzeit"
+if [ -f /etc/systemd/system/pisugar-server.service ] || [ -f /lib/systemd/system/pisugar-server.service ]; then
+  echo "vorhanden"
+elif i2cdetect -y 1 2>/dev/null | grep -q " 57 "; then
+  # Das Skript von PiSugar fragt nach dem Modell: „PiSugar 3“ wählen
+  TMP=$(mktemp -d)
+  curl -fsSL -o "$TMP/pisugar.sh" https://cdn.pisugar.com/release/pisugar-power-manager.sh
+  bash "$TMP/pisugar.sh" -c release
+  rm -rf "$TMP"
+else
+  echo "kein PiSugar gefunden (I2C 0x57), übersprungen"
+fi
+
 step "Laufende Instanzen aus dem Terminal beenden"
 pkill -u "$USER_NAME" -f "python -m lauschbox" || true
 pkill -u "$USER_NAME" -x go-librespot || true

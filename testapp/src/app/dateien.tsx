@@ -219,7 +219,7 @@ function Album({
       <Tap onPress={onToggle} haptic="selection" scaleTo={0.985} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`${album.title}, ${meta}`}>
         <View style={styles.row}>
           <View style={[styles.icon, { backgroundColor: c.accent }]}>
-            <Ionicons name="musical-notes" size={18} color="#fff" />
+            <Ionicons name="musical-notes" size={18} color={c.onAccent} />
           </View>
           <View style={{ flex: 1 }}>
             <Txt variant="subhead" style={{ fontWeight: '600' }} numberOfLines={2}>

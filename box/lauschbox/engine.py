@@ -78,6 +78,7 @@ class Engine:
         self._active_at = time.monotonic()
         self.amp = None  # Stummschaltung des Verstärkers (hardware.Amp), falls angeschlossen
         self.wifi_setup = None  # WLAN-Einrichtung per Bluetooth (wifi_setup.WifiSetup), auf der echten Box
+        self.battery = None  # Akku (battery.Battery), falls ein PiSugar dran ist
         self._amp_task: asyncio.Task | None = None
         # Woher Titellisten kommen; die API setzt hier zusätzlich die Spotify Web API als Rückfall ein
         self.track_source: Callable[[str], Awaitable[list[dict] | None]] = player.context_tracks
@@ -745,6 +746,7 @@ class Engine:
             else:
                 led = {"mode": "idle", "color": "#FFFFFF", "fill": 0.0}
         led["brightness"] = self.settings.night_brightness if self.bedtime_active() else self.settings.led_brightness
+        led["low_battery"] = bool(self.battery and self.battery.low)
         return led
 
     def token_fraction(self, t: Token) -> float | None:

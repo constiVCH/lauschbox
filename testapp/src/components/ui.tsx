@@ -104,7 +104,7 @@ export function Row({
     <View style={[styles.row, !first && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.fillStrong }]}>
       {icon && (
         <View style={[styles.rowIcon, { backgroundColor: iconColor ?? c.accent }]}>
-          <Ionicons name={icon} size={17} color="#fff" />
+          <Ionicons name={icon} size={17} color={!iconColor || iconColor === c.accent ? c.onAccent : '#fff'} />
         </View>
       )}
       <View style={{ flex: 1, gap: 2 }}>
@@ -208,12 +208,12 @@ export const styles = StyleSheet.create({
     gap: space.sm,
     minHeight: 50,
     paddingHorizontal: space.xl,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     borderCurve: 'continuous',
   },
-  buttonCompact: { minHeight: 36, paddingHorizontal: space.md, borderRadius: radius.sm },
+  buttonCompact: { minHeight: 36, paddingHorizontal: space.md + 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, minHeight: 52 },
-  rowIcon: { width: 30, height: 30, borderRadius: 8, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
+  rowIcon: { width: 32, height: 32, borderRadius: 10, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
   segmented: { flexDirection: 'row', borderRadius: radius.sm + 2, borderCurve: 'continuous', padding: 3 },
   segment: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 34, borderRadius: radius.sm - 1, paddingHorizontal: space.sm },
   segmentActive: { shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },

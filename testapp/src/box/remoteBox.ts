@@ -1,5 +1,5 @@
 
-import { KIND_LABELS, type BoxApi, type BoxView, type Medium, type Notice, type PlayMode, type SpotifyAccount } from './types';
+import { KIND_LABELS, type Battery, type BoxApi, type BoxView, type Medium, type Notice, type PlayMode, type SpotifyAccount } from './types';
 
 /** Zustand, wie ihn der box-daemon schickt (box/lauschbox/engine.py, snapshot()). */
 type RawMedium = {
@@ -60,7 +60,7 @@ type RawState = {
     known_tokens_only: boolean;
     pin_required?: boolean;
   };
-  box: { name: string; version: string; simulated: boolean; hardware?: Record<string, { ok: boolean; detail: string }> };
+  box: { name: string; version: string; simulated: boolean; hardware?: Record<string, { ok: boolean; detail: string }>; battery?: Battery | null };
 };
 
 const medium = (m: RawMedium): Medium => ({
@@ -280,6 +280,7 @@ export class RemoteBox {
       notice: this.localNotice ?? r.notice,
       sim: r.box.simulated ? { tray: [...r.tokens.map((t) => t.uid), this.blankUid] } : null,
       hardware: r.box.hardware ?? {},
+      battery: r.box.battery ?? null,
       settings: {
         removeGraceS: r.settings?.remove_grace_s ?? 2,
         fadeInS: r.settings?.fade_in_s ?? 1,

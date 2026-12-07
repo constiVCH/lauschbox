@@ -360,6 +360,13 @@ def _rgb(hex_color: str) -> tuple[int, int, int]:
 
 def led_frame(led: dict, t: float) -> list[tuple[int, int, int]]:
     """Farbe jeder LED zum Zeitpunkt t (Sekunden). Gleiche Muster wie testapp/src/components/LedRing.tsx."""
+    frame = _mode_frame(led, t)
+    if led.get("low_battery") and int(t) % 2 == 0:
+        frame[0] = (max(40, frame[0][0]), 0, 0)  # Akku fast leer: erste LED blinkt rot, auch im Ruhemodus
+    return frame
+
+
+def _mode_frame(led: dict, t: float) -> list[tuple[int, int, int]]:
     mode, color, fill = led["mode"], _rgb(led.get("color", "#FFFFFF")), float(led.get("fill", 0))
     bright = float(led.get("brightness", 0.25))
     pulse = 0.55 + 0.45 * math.sin(t * math.pi)

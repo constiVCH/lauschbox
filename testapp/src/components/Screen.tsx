@@ -8,8 +8,8 @@ import { space, useColors, useIsDark } from '@/theme';
 
 import { Txt } from './ui';
 
-/** Unter der Tab-Leiste bleibt so viel Platz, dass der letzte Inhalt nicht verdeckt wird. */
-export const TAB_BAR_SPACE = 92;
+/** Höhe der Tab-Leiste oben (TabBar) samt Abstand: so weit rückt der Inhalt der Tabs nach unten. */
+export const TAB_BAR_SPACE = 72;
 
 /**
  * Seitenrahmen: großer Titel im Inhalt, der mitscrollt. Über der Statusleiste liegt ein Material,
@@ -22,7 +22,7 @@ export function Screen({
   trailing,
   children,
   scrollEnabled = true,
-  bottomSpace = TAB_BAR_SPACE,
+  topSpace = TAB_BAR_SPACE,
 }: {
   title: string;
   subtitle?: string;
@@ -30,7 +30,8 @@ export function Screen({
   trailing?: ReactNode;
   children: ReactNode;
   scrollEnabled?: boolean;
-  bottomSpace?: number;
+  /** 0 für Seiten ohne Tab-Leiste */
+  topSpace?: number;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -38,7 +39,7 @@ export function Screen({
     <View style={[styles.root, { backgroundColor: c.bg }]}>
       <ScrollView
         scrollEnabled={scrollEnabled}
-        contentContainerStyle={{ paddingTop: insets.top + space.sm, paddingBottom: insets.bottom + bottomSpace, paddingHorizontal: space.lg }}
+        contentContainerStyle={{ paddingTop: insets.top + space.sm + topSpace, paddingBottom: insets.bottom + space.xxl, paddingHorizontal: space.lg }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >

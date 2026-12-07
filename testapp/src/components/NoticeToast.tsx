@@ -50,8 +50,8 @@ export function NoticeToast() {
 
   const style = useAnimatedStyle(() => ({
     opacity: progress.value,
-    // Rein und raus auf demselben Weg: von unten
-    transform: reduceMotion ? [] : [{ translateY: (1 - progress.value) * 40 }, { scale: 0.96 + progress.value * 0.04 }],
+    // Rein und raus auf demselben Weg: von oben, unter der Tab-Leiste
+    transform: reduceMotion ? [] : [{ translateY: (progress.value - 1) * 40 }, { scale: 0.96 + progress.value * 0.04 }],
   }));
 
   if (!notice) return null;
@@ -59,7 +59,7 @@ export function NoticeToast() {
   const icon = notice.tone === 'warning' ? 'alert-circle' : notice.tone === 'success' ? 'checkmark-circle' : 'information-circle';
 
   return (
-    <Animated.View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + TAB_BAR_SPACE - space.md }, style]}>
+    <Animated.View pointerEvents="box-none" style={[styles.wrap, { top: insets.top + space.sm + TAB_BAR_SPACE }, style]}>
       <Tap
         onPress={() => hide(notice.id)}
         haptic={null}

@@ -497,6 +497,7 @@ def full_state(app: web.Application) -> dict:
         "version": __version__,
         "simulated": app[SIM],
         "hardware": {name: part.status() for name, part in app[HW].items()},
+        "battery": app[HW]["battery"].state() if "battery" in app[HW] else None,
     }
     return snap
 

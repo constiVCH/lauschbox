@@ -22,7 +22,12 @@ export default function BoxTab() {
       title="Box"
       subtitle={subtitle(view)}
       leading={<BackToStart />}
-      trailing={<ConnectionPill view={view} />}
+      trailing={
+        <View style={styles.pills}>
+          <BatteryPill view={view} />
+          <ConnectionPill view={view} />
+        </View>
+      }
       scrollEnabled={!dragging}
     >
       <StatusBanner view={view} />
@@ -48,6 +53,16 @@ function ConnectionPill({ view }: { view: BoxView }) {
     offline: { text: 'Getrennt', color: c.danger },
   } as const;
   return <Pill text={map[view.connection].text} color={map[view.connection].color} />;
+}
+
+/** Ladestand des Akkus (PiSugar). Ohne Akku nichts anzeigen. */
+function BatteryPill({ view }: { view: BoxView }) {
+  const c = useColors();
+  const b = view.battery;
+  if (!b) return null;
+  const icon = b.charging ? 'battery-charging' : b.level < 15 ? 'battery-dead' : b.level < 60 ? 'battery-half' : 'battery-full';
+  const color = b.low ? c.danger : b.charging ? c.success : c.text; // Pill hängt Transparenz an: nur Hex-Farben
+  return <Pill text={`${b.level} %${b.charging ? ' · lädt' : ''}`} color={color} icon={icon} />;
 }
 
 /** Ehrlich sagen, wenn etwas nicht geht: Verbindung weg oder Spotify (go-librespot) nicht erreichbar. */
@@ -266,6 +281,7 @@ function MoreSection() {
 }
 
 const styles = StyleSheet.create({
+  pills: { alignItems: 'flex-end', gap: space.xs },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.lg },
   empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xl },
   nowHead: { flexDirection: 'row', alignItems: 'center', gap: space.md },
