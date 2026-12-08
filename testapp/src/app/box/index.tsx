@@ -7,6 +7,7 @@ import type { BoxView } from '@/box/types';
 import { BackToStart } from '@/components/BackToStart';
 import { BoxSimulator } from '@/components/BoxSimulator';
 import { Cover } from '@/components/Cover';
+import { LAUSCHI_LABEL, Lauschi, lauschiState } from '@/components/Lauschi';
 import { Screen } from '@/components/Screen';
 import { Slider } from '@/components/Slider';
 import { Tap } from '@/components/Tap';
@@ -31,6 +32,12 @@ export default function BoxTab() {
       scrollEnabled={!dragging}
     >
       <StatusBanner view={view} />
+      <View style={styles.lauschi} accessible accessibilityLabel={LAUSCHI_LABEL[lauschiState(view)]}>
+        <Lauschi state={lauschiState(view)} size={112} />
+        <Txt variant="headline" style={{ flex: 1 }}>
+          {LAUSCHI_LABEL[lauschiState(view)]}
+        </Txt>
+      </View>
       <View style={{ marginBottom: space.xxl }}>
         <BoxSimulator onDragChange={setDragging} />
       </View>
@@ -282,6 +289,7 @@ function MoreSection() {
 
 const styles = StyleSheet.create({
   pills: { alignItems: 'flex-end', gap: space.xs },
+  lauschi: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.md },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.lg },
   empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xl },
   nowHead: { flexDirection: 'row', alignItems: 'center', gap: space.md },

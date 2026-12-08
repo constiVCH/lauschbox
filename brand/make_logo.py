@@ -24,10 +24,12 @@ ASSETS = ROOT / "testapp" / "assets"
 FONT = BRAND / "fonts" / "Nunito-ExtraBold.ttf"
 NAME = "Lauschbox"
 
-NAVY = "#1B2333"
-CREAM = "#FFF4E6"
-CORAL = "#E8663D"
-CORAL_DARK = "#B04224"
+NAVY = "#1B2333"  # Piktogramm (einfarbig)
+# Farben der App (testapp/src/theme.ts): heller Himmel, die Kiste tannengrün, Ring und Play sonnengelb
+SKY = "#EAF4FB"
+GREEN = "#14221D"
+GREEN_LIGHT = "#2A4037"
+SUN = "#FFC53D"
 
 # Motiv in einem 512er-Quadrat; place() skaliert und zentriert es
 HANDLE = ((256, 184), 50, 205, 335, 20)  # Bogen: Mitte, Radius, von/bis Grad (0 = rechts, 90 = unten), Strichstärke
@@ -45,11 +47,11 @@ def motif(colored: bool):
     """Zeichenschritte von hinten nach vorn: (form, parameter, farbe). Farbe None = Aussparung."""
     fg = "fg"
     return [
-        ("arc", HANDLE, CORAL if colored else fg),
-        ("rrect", BODY, CORAL if colored else fg),
-        *([("arc", (RING_C, RING_R, 0, 360, RING_W), CORAL_DARK)] if colored else []),
-        ("arc", (RING_C, RING_R, *PROGRESS, RING_W), CREAM if colored else None),
-        ("poly", PLAY, CREAM if colored else None),
+        ("arc", HANDLE, GREEN if colored else fg),
+        ("rrect", BODY, GREEN if colored else fg),
+        *([("arc", (RING_C, RING_R, 0, 360, RING_W), GREEN_LIGHT)] if colored else []),
+        ("arc", (RING_C, RING_R, *PROGRESS, RING_W), SUN if colored else None),
+        ("poly", PLAY, SUN if colored else None),
     ]
 
 
@@ -145,14 +147,14 @@ def render(size: int, background: bool, with_name: bool = False, rounded: bool =
     img = Image.new("RGBA", (px, px), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     if background:
-        d.rounded_rectangle([0, 0, px - 1, px - 1], radius=int(px * 0.22) if rounded else 0, fill=NAVY)
+        d.rounded_rectangle([0, 0, px - 1, px - 1], radius=int(px * 0.22) if rounded else 0, fill=SKY)
     k = px * (1 - 2 * inset) / 512
     layer = Image.new("RGBA", (int(512 * k), int(512 * k)), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
     s, dy, name = layout(with_name)
     draw(ld, place(motif(colored=True), s, dy), k, lambda c: c, s)
     if name:
-        _draw_name(ld, name, k, CREAM)
+        _draw_name(ld, name, k, GREEN)
     off = int(px * inset)
     img.alpha_composite(layer, (off, off))
     return img.resize((size, size), Image.LANCZOS)
@@ -200,12 +202,12 @@ def svg_logo(with_name: bool = True) -> str:
     s, dy, name = layout(with_name)
     parts = [_svg_shape(kind, p, c, s) for kind, p, c in place(motif(colored=True), s, dy)]
     if name:
-        parts.append(_svg_name(name, CREAM))
+        parts.append(_svg_name(name, GREEN))
     body = "\n".join(parts)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lauschbox">\n'
         "<!-- Logo der Lauschbox. Erzeugt von brand/make_logo.py -->\n"
-        f'<rect width="512" height="512" rx="113" fill="{NAVY}"/>\n{body}\n</svg>\n'
+        f'<rect width="512" height="512" rx="113" fill="{SKY}"/>\n{body}\n</svg>\n'
     )
 
 

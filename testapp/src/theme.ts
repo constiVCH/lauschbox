@@ -2,7 +2,7 @@ import { useColorScheme, type TextStyle } from 'react-native';
 
 /**
  * Farben der Lauschbox: Tannengrün wie ein Kinderzimmer am Abend, hell ein klarer Himmel. Sonnengelb für alles,
- * was man antippt, dazu Buntstift-Farben (crayons) für die Tabs. Die Kiste bleibt koralle wie im Logo (brand/logo.svg).
+ * was man antippt, dazu Buntstift-Farben (crayons) für die Tabs. Die Kiste in der Box-Ansicht bleibt koralle; das Logo (brand/logo.svg) zeigt sie tannengrün auf Himmel.
  * Gelb und die Buntstifte tragen dunkle Schrift (onAccent), nie weiße.
  */
 const dark = {

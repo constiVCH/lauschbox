@@ -13,7 +13,7 @@
     "android": {
       "package": "de.lauschbox.app",
       "adaptiveIcon": {
-        "backgroundColor": "#1B2333",
+        "backgroundColor": "#EAF4FB",
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false
