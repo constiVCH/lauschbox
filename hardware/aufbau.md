@@ -16,6 +16,20 @@ Strom über das Netzteil (5 V, mindestens 2,5 A) oder den Akku (PiSugar 3 Air, s
 5. Die Box zeigt den Ladestand in der App, blinkt unter 15 % mit einer roten LED, stellt die Uhrzeit beim Booten aus der
    RTC und lässt `pisugar-server` bei 5 % sauber herunterfahren (falls dort noch keine Schwelle eingestellt ist).
 
+### Ein/Aus-Taster außen am Gehäuse
+
+Der Taster kommt **parallel zur Taste auf dem PiSugar**, nicht an die Stiftleiste: Ist die Box aus, ist auch der Pi
+aus und kann keinen Taster lesen. Einschalten kann nur der PiSugar.
+
+1. Akku abstecken. Mit dem Multimeter (Durchgang) die zwei Lötpunkte der PiSugar-Taste suchen, die beim Drücken
+   verbunden werden.
+2. An diese zwei Punkte je ein dünnes Kabel löten und zu einem Taster in der Gehäusewand führen (Taster, der nur beim
+   Drücken schließt). Polung egal, kein Widerstand.
+3. Bedienung wie die Taste am PiSugar: **kurz, dann lang drücken = Ein**, **lang drücken = Aus**. Beim Ausschalten fährt
+   `pisugar-server` den Pi erst sauber herunter (die Box stellt das beim Start selbst ein), dann geht der Strom aus.
+
+Der Schiebeschalter am PiSugar bleibt auf ON; er trennt den Akku ganz.
+
 ## Was du brauchst
 
 - Pi Zero 2 W **mit Stiftleiste**. Beim „Zero 2 W“ ohne „H“ die 40-polige Leiste erst einlöten (kurze Seite der Stifte

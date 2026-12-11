@@ -43,3 +43,20 @@ def test_falsches_passwort_bleibt_freigegeben():
         assert setup.state == w.AUTHORIZED and setup.error == w.UNABLE_TO_CONNECT  # nochmal versuchen geht
 
     asyncio.run(go())
+
+
+def test_bluetooth_fehler_wird_gemeldet(monkeypatch):
+    async def go():
+        async def kaputt(setup, loop):
+            raise RuntimeError("kein Adapter")
+
+        monkeypatch.setattr(w, "_start_ble", kaputt)
+        msgs = []
+        setup = w.WifiSetup(8080, on_fail=msgs.append)
+        task = asyncio.create_task(w.run(setup))
+        setup.toggle()
+        await asyncio.sleep(0.05)
+        task.cancel()
+        assert len(msgs) == 1 and "kein Adapter" in msgs[0] and not setup.active
+
+    asyncio.run(go())

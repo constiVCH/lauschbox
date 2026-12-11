@@ -78,11 +78,13 @@ class WifiSetup:
         self,
         port: int,
         on_change: Callable[[], None] = lambda: None,
+        on_fail: Callable[[str], None] = lambda msg: None,
         connect: Callable[[str, str], Awaitable[bool]] = nmcli_connect,
         ip: Callable[[], str | None] = local_ip,
     ):
         self.port = port
         self.on_change = on_change  # LED-Ring und App-Zustand neu zeichnen
+        self.on_fail = on_fail  # Bluetooth geht nicht: an Ring und App zeigen, sonst passiert scheinbar nichts
         self.connect = connect
         self.ip = ip
         self.active = False  # Bluetooth-Einrichtung läuft
@@ -140,6 +142,7 @@ async def run(setup: WifiSetup) -> None:
             server = await _start_ble(setup, asyncio.get_running_loop())
         except Exception as e:  # noqa: BLE001 – ohne Bluetooth läuft die Box trotzdem
             log.warning("Bluetooth-Einrichtung nicht möglich: %s", e)
+            setup.on_fail(f"WLAN-Einrichtung: Bluetooth startet nicht ({type(e).__name__}: {e})")
             continue
         setup.active, setup.state, setup.error, setup.result = True, AUTHORIZED, NO_ERROR, b""
         setup.on_change()

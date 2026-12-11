@@ -17,6 +17,7 @@ HOST, PORT = "127.0.0.1", 8423
 POLL_S = 2  # Ladekabel soll sofort sichtbar sein; drei Anfragen an einen lokalen Dienst kosten fast nichts
 LOW = 15  # Prozent: eine LED blinkt rot (docs/konzept.md)
 SHUTDOWN_LEVEL = 5  # Prozent: pisugar-server fährt den Pi sauber herunter, falls noch nichts eingestellt ist
+POWEROFF_SHELL = "shutdown --poweroff 0"  # pisugar-server läuft als root
 
 
 async def ask(cmd: str, timeout: float = 3) -> str:
@@ -71,6 +72,11 @@ class Battery(Part):
         if float(await ask("get safe_shutdown_level")) <= 0:
             await ask(f"set_safe_shutdown_level {SHUTDOWN_LEVEL}")
             log.info("Sicheres Herunterfahren bei %d %% eingestellt", SHUTDOWN_LEVEL)
+        # Taste am PiSugar (oder ein Taster parallel dazu) lang drücken: erst sauber herunterfahren, dann Strom aus
+        if await ask("get soft_poweroff") != "true":
+            await ask(f"set_soft_poweroff_shell {POWEROFF_SHELL}")
+            await ask("set_soft_poweroff true")
+            log.info("Ausschalten per Taste fährt den Pi jetzt sauber herunter")
 
     async def run(self) -> None:
         set_up = False

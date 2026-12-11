@@ -22,7 +22,7 @@ fi
 step "Pakete"
 sudo apt-get update -qq
 # build-essential: pip baut gpiod (Taster, Stummschaltung) aus dem Quelltext, falls es kein fertiges Paket gibt
-sudo apt-get install -y -qq python3-venv python3-dev build-essential i2c-tools alsa-utils git curl mpv
+sudo apt-get install -y -qq python3-venv python3-dev build-essential i2c-tools alsa-utils git curl mpv bluez
 
 step "Schnittstellen: I2C, SPI (LED-Ring), serielle Schnittstelle (NFC-Leser), Verstärker (I2S)"
 sudo raspi-config nonint do_i2c 0 || true
@@ -34,6 +34,11 @@ add_conf() { grep -qxF "$1" "$BOOT_CONF" || echo "$1" | sudo tee -a "$BOOT_CONF"
 sudo sed -i 's/^dtparam=audio=on/dtparam=audio=off/; s/^dtoverlay=vc4-kms-v3d$/dtoverlay=vc4-kms-v3d,noaudio/' "$BOOT_CONF"
 add_conf "dtoverlay=max98357a"
 add_conf "core_freq_min=400"  # fester Takt für SPI (LED-Ring) und die serielle Schnittstelle (NFC)
+
+step "Bluetooth (WLAN-Einrichtung per Tastenkombination)"
+sudo rfkill unblock bluetooth || true
+sudo $SYSTEMCTL enable --now bluetooth || true
+if grep -q "^dtoverlay=disable-bt" "$BOOT_CONF"; then echo "Achtung: dtoverlay=disable-bt in $BOOT_CONF schaltet Bluetooth ab"; fi
 
 step "Python-Umgebung"
 if [ ! -d "$BOX_DIR/.venv" ]; then

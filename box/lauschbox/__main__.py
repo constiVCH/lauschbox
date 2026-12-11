@@ -52,7 +52,11 @@ async def run(args, data_dir: Path) -> web.Application:
     else:
         player = MixPlayer(SpotifyPlayer(args.librespot), LocalPlayer(media_dir, _librespot_audio_device()))
     engine = Engine(store, player)
-    wifi = WifiSetup(args.port, on_change=engine._changed)
+    def wifi_failed(msg: str) -> None:
+        engine._flash_led("error", 3)
+        engine._notify(msg, "warning")
+
+    wifi = WifiSetup(args.port, on_change=engine._changed, on_fail=wifi_failed)
     engine.wifi_setup = wifi
     hardware: dict = {}
 
@@ -71,6 +75,7 @@ async def run(args, data_dir: Path) -> web.Application:
         async def on_button(name: str, press: str) -> None:
             if name == "wifi":
                 engine._wake()
+                engine._flash_led("learn", 1)  # Kombination erkannt, auch wenn Bluetooth danach nicht startet
                 wifi.toggle()  # alle drei Taster: WLAN-Einrichtung per Bluetooth an/aus
             else:
                 await engine.button(name, press)
